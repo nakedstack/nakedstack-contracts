@@ -1,0 +1,56 @@
+using NakedStack.Contracts.Chat;
+using NakedStack.Contracts.Pages;
+
+namespace NakedStack.Contracts.Ai;
+
+/// <summary>Azioni AI disponibili sul pannello della pagina.</summary>
+public static class AiActions
+{
+    public const string Chat = "chat";
+    public const string Generate = "generate";
+    public const string Append = "append";
+    public const string Rewrite = "rewrite";
+    public const string RewriteSelection = "rewrite_selection";
+}
+
+/// <summary>Tipo di operazione sui blocchi richiesta dall'AI.</summary>
+public static class AiBlockOpTypes
+{
+    public const string Append = "append";
+    public const string ReplaceAll = "replace_all";
+    public const string InsertAfter = "insert_after";
+}
+
+/// <summary>Blocco proposto dall'AI, senza id.</summary>
+public sealed class BlockDraft
+{
+    public string Type { get; set; } = BlockTypes.Paragraph;
+    public BlockContent Content { get; set; } = new();
+}
+
+/// <summary>Operazione sui blocchi proposta dall'AI.</summary>
+public sealed class AiBlockOp
+{
+    public string Type { get; set; } = AiBlockOpTypes.Append;
+    public List<BlockDraft> Blocks { get; set; } = new();
+    public string? AfterId { get; set; }
+}
+
+/// <summary>Risposta di POST /api/pages/{id}/ai.</summary>
+public sealed class AiPageResponse
+{
+    public string Reply { get; set; } = string.Empty;
+    public List<AiBlockOp> BlockOps { get; set; } = new();
+    public bool HasBlockChanges { get; set; }
+    public string? InlineResult { get; set; }
+}
+
+/// <summary>Payload di POST /api/pages/{id}/ai.</summary>
+public sealed class PageAiRequest
+{
+    public string Message { get; set; } = string.Empty;
+    public string Action { get; set; } = AiActions.Chat;
+    public List<ChatEntry> History { get; set; } = new();
+    public string Language { get; set; } = "it";
+    public string DetailLevel { get; set; } = "base";
+}

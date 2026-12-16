@@ -1,0 +1,62 @@
+using System.Text.Json.Serialization;
+
+namespace NakedStack.Contracts.Pages;
+
+/// <summary>Pagina dell'editor a blocchi.</summary>
+public class Page
+{
+    public string Id { get; set; } = string.Empty;
+    public string Title { get; set; } = "Untitled";
+
+    [JsonPropertyName("parent_id")]
+    public string? ParentId { get; set; }
+
+    public string? Icon { get; set; }
+    public string? Cover { get; set; }
+
+    [JsonPropertyName("is_favorite")]
+    public bool IsFavorite { get; set; }
+
+    public long CreatedAt { get; set; }
+    public long UpdatedAt { get; set; }
+    public long? DeletedAt { get; set; }
+}
+
+/// <summary>Nodo dell'albero delle pagine restituito da GET /api/pages.</summary>
+public sealed class PageTreeNode : Page
+{
+    public List<PageTreeNode> Children { get; set; } = new();
+}
+
+/// <summary>Risposta di GET /api/pages/{id}.</summary>
+public sealed class PageWithBlocks
+{
+    public Page Page { get; set; } = new();
+    public List<Block> Blocks { get; set; } = new();
+}
+
+/// <summary>Payload di creazione pagina (POST /api/pages).</summary>
+public sealed class CreatePageRequest
+{
+    public string? Title { get; set; }
+
+    [JsonPropertyName("parent_id")]
+    public string? ParentId { get; set; }
+
+    public string? Icon { get; set; }
+}
+
+/// <summary>Payload di aggiornamento parziale pagina (PUT /api/pages/{id}).</summary>
+public sealed class UpdatePageRequest
+{
+    public string? Title { get; set; }
+
+    [JsonPropertyName("parent_id")]
+    public Optional<string?> ParentId { get; set; }
+
+    public Optional<string?> Icon { get; set; }
+    public Optional<string?> Cover { get; set; }
+
+    [JsonPropertyName("is_favorite")]
+    public Optional<bool> IsFavorite { get; set; }
+}
