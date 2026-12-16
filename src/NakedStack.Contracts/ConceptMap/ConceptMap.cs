@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using NakedStack.Contracts.Chat;
+using NakedStack.Contracts.Rag;
 using NakedStack.Contracts.Rendering;
 
 namespace NakedStack.Contracts.ConceptMap;
@@ -191,6 +192,9 @@ public sealed class NodeChatResponse
 {
     public string Reply { get; set; } = string.Empty;
     public List<RenderNode> ReplyBlocks { get; set; } = new();
+
+    /// <summary>Passaggi di conoscenza recuperati dalla memoria vettoriale e usati come contesto.</summary>
+    public List<RagChunk> Sources { get; set; } = new();
 }
 
 /// <summary>Payload di POST /api/node-chat: il server ricava il contesto del nodo dalla mappa salvata.</summary>

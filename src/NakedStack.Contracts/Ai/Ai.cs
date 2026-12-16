@@ -11,6 +11,9 @@ public static class AiActions
     public const string Append = "append";
     public const string Rewrite = "rewrite";
     public const string RewriteSelection = "rewrite_selection";
+
+    /// <summary>JEV decide l'azione piu adatta (chat, generate, append, rewrite) in base alla richiesta.</summary>
+    public const string Auto = "auto";
 }
 
 /// <summary>Tipo di operazione sui blocchi richiesta dall'AI.</summary>
@@ -63,6 +66,9 @@ public sealed class AiPageResponse
 
     /// <summary>Anteprima delle modifiche, presente solo quando ci sono operazioni sui blocchi.</summary>
     public AiPreview? Preview { get; set; }
+
+    /// <summary>Azione effettivamente eseguita (valorizzata quando la richiesta usa action "auto").</summary>
+    public string? DecidedAction { get; set; }
 }
 
 /// <summary>Payload di POST /api/pages/{id}/ai.</summary>

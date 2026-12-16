@@ -1,3 +1,4 @@
+using NakedStack.Contracts.Rag;
 using NakedStack.Contracts.Rendering;
 
 namespace NakedStack.Contracts.Chat;
@@ -26,6 +27,9 @@ public sealed class PageChatResponse
 
     /// <summary>Risposta gia interpretata in nodi di rendering.</summary>
     public List<RenderNode> ReplyBlocks { get; set; } = new();
+
+    /// <summary>Passaggi di conoscenza recuperati dalla memoria vettoriale e usati come contesto.</summary>
+    public List<RagChunk> Sources { get; set; } = new();
 }
 
 /// <summary>Payload di POST /api/chat.</summary>
@@ -46,4 +50,7 @@ public sealed class ChatResponse
 
     /// <summary>Risposta gia interpretata in nodi di rendering.</summary>
     public List<RenderNode> AnswerBlocks { get; set; } = new();
+
+    /// <summary>Passaggi di conoscenza recuperati dalla memoria vettoriale e usati come contesto.</summary>
+    public List<RagChunk> Sources { get; set; } = new();
 }
