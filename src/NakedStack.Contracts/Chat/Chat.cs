@@ -1,3 +1,5 @@
+using NakedStack.Contracts.Rendering;
+
 namespace NakedStack.Contracts.Chat;
 
 /// <summary>Messaggio della cronologia chat.</summary>
@@ -21,6 +23,9 @@ public sealed class PageChatRequest
 public sealed class PageChatResponse
 {
     public string Reply { get; set; } = string.Empty;
+
+    /// <summary>Risposta gia interpretata in nodi di rendering.</summary>
+    public List<RenderNode> ReplyBlocks { get; set; } = new();
 }
 
 /// <summary>Payload di POST /api/chat.</summary>
@@ -38,4 +43,7 @@ public sealed class ChatResponse
 {
     public string Question { get; set; } = string.Empty;
     public string Answer { get; set; } = string.Empty;
+
+    /// <summary>Risposta gia interpretata in nodi di rendering.</summary>
+    public List<RenderNode> AnswerBlocks { get; set; } = new();
 }

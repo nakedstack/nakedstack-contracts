@@ -1,4 +1,6 @@
 using System.Text.Json.Serialization;
+using NakedStack.Contracts.Chat;
+using NakedStack.Contracts.Rendering;
 
 namespace NakedStack.Contracts.ConceptMap;
 
@@ -88,6 +90,17 @@ public sealed class SuccessResponse
     public bool Success { get; set; } = true;
 }
 
+/// <summary>Nodo collegato a un nodo della mappa, con direzione della relazione.</summary>
+public sealed class NodeConnection
+{
+    public string OtherNodeId { get; set; } = string.Empty;
+    public string OtherNodeLabel { get; set; } = string.Empty;
+    public string Relation { get; set; } = string.Empty;
+
+    /// <summary>"incoming" o "outgoing".</summary>
+    public string Direction { get; set; } = "outgoing";
+}
+
 /// <summary>Dati di un nodo gia pronti per il componente di rendering.</summary>
 public sealed class FlowNodeData
 {
@@ -98,8 +111,8 @@ public sealed class FlowNodeData
     public string TextColor { get; set; } = "#FFFFFF";
     public string BorderColor { get; set; } = "#FFFFFF";
 
-    /// <summary>Id degli archi da evidenziare quando il nodo e selezionato o in hover (antenati inclusi).</summary>
-    public List<string> HighlightEdgeIds { get; set; } = new();
+    /// <summary>Nodi collegati (entranti e uscenti) per il pannello di dettaglio.</summary>
+    public List<NodeConnection> Connections { get; set; } = new();
 }
 
 /// <summary>Nodo della mappa pronto per il rendering: posizione, tipo e dati calcolati dal server.</summary>
@@ -116,6 +129,9 @@ public sealed class FlowEdgeData
 {
     public string Relation { get; set; } = string.Empty;
     public string EdgeColor { get; set; } = "#E2E6ED";
+
+    /// <summary>Id dei nodi per cui questo arco va evidenziato (antenati inclusi).</summary>
+    public List<string> HighlightForNodeIds { get; set; } = new();
 }
 
 /// <summary>Arco della mappa pronto per il rendering.</summary>
@@ -149,25 +165,13 @@ public sealed class ConceptMapView
     public string Layout { get; set; } = "radial";
 }
 
-/// <summary>Nodo collegato usato come contesto per la descrizione AI.</summary>
-public sealed class ParentNodeInfo
-{
-    public string Label { get; set; } = string.Empty;
-    public string Relation { get; set; } = string.Empty;
-}
-
-/// <summary>Payload di POST /api/node-description.</summary>
+/// <summary>Payload di POST /api/node-description: il server ricava nodo, argomento e collegamenti dalla mappa salvata.</summary>
 public sealed class NodeDescriptionRequest
 {
     public long ConceptMapId { get; set; }
     public string NodeId { get; set; } = string.Empty;
-    public string NodeLabel { get; set; } = string.Empty;
-    public string NodeGroup { get; set; } = string.Empty;
-    public string Topic { get; set; } = string.Empty;
     public string Language { get; set; } = "it";
     public string DetailLevel { get; set; } = "base";
-    public List<ParentNodeInfo> ParentNodes { get; set; } = new();
-    public string? ChatContext { get; set; }
     public bool Regenerate { get; set; }
 }
 
@@ -175,12 +179,42 @@ public sealed class NodeDescriptionRequest
 public sealed class NodeDescriptionResponse
 {
     public string Description { get; set; } = string.Empty;
+
+    /// <summary>Descrizione gia interpretata in nodi di rendering.</summary>
+    public List<RenderNode> DescriptionBlocks { get; set; } = new();
+
     public bool Cached { get; set; }
+}
+
+/// <summary>Risposta di POST /api/node-chat: risposta AI gia interpretata per il rendering.</summary>
+public sealed class NodeChatResponse
+{
+    public string Reply { get; set; } = string.Empty;
+    public List<RenderNode> ReplyBlocks { get; set; } = new();
+}
+
+/// <summary>Payload di POST /api/node-chat: il server ricava il contesto del nodo dalla mappa salvata.</summary>
+public sealed class NodeChatRequest
+{
+    public long ConceptMapId { get; set; }
+    public string NodeId { get; set; } = string.Empty;
+    public string Message { get; set; } = string.Empty;
+    public List<ChatEntry> History { get; set; } = new();
+    public string Language { get; set; } = "it";
+    public string DetailLevel { get; set; } = "base";
+}
+
+/// <summary>Posizione di un nodo inviata dal client dopo il drag.</summary>
+public sealed class NodePositionEntry
+{
+    public string Id { get; set; } = string.Empty;
+    public double X { get; set; }
+    public double Y { get; set; }
 }
 
 /// <summary>Payload di PUT /api/concept-map/positions: posizioni finali dopo il drag.</summary>
 public sealed class SavePositionsRequest
 {
     public long ConceptMapId { get; set; }
-    public Dictionary<string, NodePosition> Positions { get; set; } = new();
+    public List<NodePositionEntry> Nodes { get; set; } = new();
 }

@@ -25,11 +25,14 @@ public class Page
     public string? DeletedAtLabel { get; set; }
 }
 
-/// <summary>Risposta di GET /api/pages: albero completo e preferiti gia separati.</summary>
+/// <summary>Risposta di GET /api/pages: albero completo, preferiti gia separati e prima pagina per il redirect.</summary>
 public sealed class PageTreeResponse
 {
     public List<PageTreeNode> Tree { get; set; } = new();
     public List<PageTreeNode> Favorites { get; set; } = new();
+
+    /// <summary>Id della prima pagina radice, vuoto se non esistono pagine.</summary>
+    public string FirstPageId { get; set; } = string.Empty;
 }
 
 /// <summary>Nodo dell'albero delle pagine restituito da GET /api/pages.</summary>

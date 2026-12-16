@@ -39,6 +39,20 @@ public sealed class AiBlockOp
     public string? AfterId { get; set; }
 }
 
+/// <summary>Voce dell'anteprima delle modifiche proposte dall'AI.</summary>
+public sealed class AiPreviewItem
+{
+    public string Type { get; set; } = string.Empty;
+    public string Text { get; set; } = string.Empty;
+}
+
+/// <summary>Anteprima pronta alla UI delle operazioni proposte dall'AI.</summary>
+public sealed class AiPreview
+{
+    public string Label { get; set; } = string.Empty;
+    public List<AiPreviewItem> Items { get; set; } = new();
+}
+
 /// <summary>Risposta di POST /api/pages/{id}/ai.</summary>
 public sealed class AiPageResponse
 {
@@ -46,6 +60,9 @@ public sealed class AiPageResponse
     public List<AiBlockOp> BlockOps { get; set; } = new();
     public bool HasBlockChanges { get; set; }
     public string? InlineResult { get; set; }
+
+    /// <summary>Anteprima delle modifiche, presente solo quando ci sono operazioni sui blocchi.</summary>
+    public AiPreview? Preview { get; set; }
 }
 
 /// <summary>Payload di POST /api/pages/{id}/ai.</summary>
