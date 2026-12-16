@@ -60,3 +60,24 @@ public sealed class UpdatePageRequest
     [JsonPropertyName("is_favorite")]
     public Optional<bool> IsFavorite { get; set; }
 }
+
+/// <summary>Risposta di PUT /api/pages/{id}: pagina aggiornata e albero completo.</summary>
+public sealed class UpdatePageResponse
+{
+    public Page Page { get; set; } = new();
+    public List<PageTreeNode> Tree { get; set; } = new();
+}
+
+/// <summary>Risposta di POST /api/pages/{id}/favorite: pagina aggiornata e albero completo.</summary>
+public sealed class ToggleFavoriteResponse
+{
+    public Page Page { get; set; } = new();
+    public List<PageTreeNode> Tree { get; set; } = new();
+}
+
+/// <summary>Risposta di POST /api/pages/{id}/restore: pagina ripristinata e albero completo.</summary>
+public sealed class RestorePageResponse
+{
+    public Page Page { get; set; } = new();
+    public List<PageTreeNode> Tree { get; set; } = new();
+}

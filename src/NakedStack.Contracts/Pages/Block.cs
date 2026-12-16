@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using NakedStack.Contracts.Ai;
 
 namespace NakedStack.Contracts.Pages;
 
@@ -98,6 +99,9 @@ public sealed class CreateBlockRequest
     /// <summary>Testo semplice: il server lo converte in content.rich_text.</summary>
     public string? Text { get; set; }
 
+    /// <summary>Se valorizzato, il blocco viene inserito subito dopo questo id; altrimenti in fondo.</summary>
+    public string? AfterId { get; set; }
+
     public int? Position { get; set; }
 }
 
@@ -114,12 +118,108 @@ public sealed class UpdateBlockRequest
     public bool? Expanded { get; set; }
 }
 
-/// <summary>Payload di riordino blocchi (PUT /api/blocks/reorder).</summary>
+/// <summary>Payload di riordino blocchi (PUT /api/blocks/reorder): sposta active_id nella posizione di over_id.</summary>
 public sealed class ReorderBlocksRequest
 {
     [JsonPropertyName("page_id")]
     public string PageId { get; set; } = string.Empty;
 
-    [JsonPropertyName("ordered_ids")]
-    public List<string> OrderedIds { get; set; } = new();
+    [JsonPropertyName("active_id")]
+    public string ActiveId { get; set; } = string.Empty;
+
+    [JsonPropertyName("over_id")]
+    public string OverId { get; set; } = string.Empty;
 }
+
+/// <summary>Elenco completo dei blocchi di una pagina, restituito dalle operazioni di modifica.</summary>
+public sealed class BlocksResponse
+{
+    public List<Block> Blocks { get; set; } = new();
+}
+
+/// <summary>Inserimento in blocco di bozze (es. output AI) dopo un blocco o in fondo.</summary>
+public sealed class BulkBlocksRequest
+{
+    public List<BlockDraft> Blocks { get; set; } = new();
+
+    [JsonPropertyName("after_id")]
+    public string? AfterId { get; set; }
+}
+
+/// <summary>Sostituzione completa dei blocchi di una pagina.</summary>
+public sealed class ReplaceBlocksRequest
+{
+    public List<BlockDraft> Blocks { get; set; } = new();
+}
+
+/// <summary>Applicazione delle operazioni proposte dall'AI.</summary>
+public sealed class ApplyAiOpsRequest
+{
+    [JsonPropertyName("block_ops")]
+    public List<AiBlockOp> BlockOps { get; set; } = new();
+}
+
+/// <summary>Richiesta di rielaborazione inline del testo selezionato.</summary>
+public sealed class InlineAiRequest
+{
+    [JsonPropertyName("block_id")]
+    public string BlockId { get; set; } = string.Empty;
+
+    [JsonPropertyName("selected_text")]
+    public string SelectedText { get; set; } = string.Empty;
+
+    public string Action { get; set; } = "improve";
+
+    [JsonPropertyName("custom_prompt")]
+    public string? CustomPrompt { get; set; }
+}
+
+/// <summary>Risposta della rielaborazione inline.</summary>
+public sealed class InlineAiResponse
+{
+    public string Text { get; set; } = string.Empty;
+}
+
+/// <summary>Risposta all'eliminazione di una pagina: id della pagina su cui navigare e albero aggiornato.</summary>
+public sealed class DeletePageResponse
+{
+    [JsonPropertyName("next_page_id")]
+    public string NextPageId { get; set; } = string.Empty;
+
+    public List<PageTreeNode> Tree { get; set; } = new();
+}
+
+
+/// <summary>Risposta alla creazione di una pagina: pagina creata e primo blocco paragrafo.</summary>
+public sealed class CreatePageResponse
+{
+    public Page Page { get; set; } = new();
+    public Block Block { get; set; } = new();
+}
+
+/// <summary>Risposta alla creazione di un blocco: blocco creato e stato aggiornato della pagina.</summary>
+public sealed class CreateBlockResponse
+{
+    public Block Block { get; set; } = new();
+    public List<Block> Blocks { get; set; } = new();
+}
+
+/// <summary>Risposta all'eliminazione di un blocco: stato aggiornato della pagina.</summary>
+public sealed class DeleteBlockResponse
+{
+    public List<Block> Blocks { get; set; } = new();
+}
+
+/// <summary>Risposta all'eliminazione definitiva di una pagina: albero aggiornato.</summary>
+public sealed class PermanentDeleteResponse
+{
+    public List<PageTreeNode> Tree { get; set; } = new();
+}
+
+/// <summary>Risposta all'aggiornamento di un blocco: blocco aggiornato e stato della pagina.</summary>
+public sealed class UpdateBlockResponse
+{
+    public Block Block { get; set; } = new();
+    public List<Block> Blocks { get; set; } = new();
+}
+

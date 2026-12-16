@@ -57,3 +57,4 @@ public sealed class PageAiRequest
     public string Language { get; set; } = "it";
     public string DetailLevel { get; set; } = "base";
 }
+
