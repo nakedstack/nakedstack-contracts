@@ -74,6 +74,10 @@ public sealed class Block
 
     public string Type { get; set; } = BlockTypes.Paragraph;
     public BlockContent Content { get; set; } = new();
+
+    /// <summary>Testo semplice del blocco, derivato da content.rich_text lato server.</summary>
+    public string Text { get; set; } = string.Empty;
+
     public int Position { get; set; }
     public long CreatedAt { get; set; }
     public long UpdatedAt { get; set; }
@@ -90,6 +94,10 @@ public sealed class CreateBlockRequest
 
     public string Type { get; set; } = BlockTypes.Paragraph;
     public BlockContent? Content { get; set; }
+
+    /// <summary>Testo semplice: il server lo converte in content.rich_text.</summary>
+    public string? Text { get; set; }
+
     public int? Position { get; set; }
 }
 
@@ -98,6 +106,12 @@ public sealed class UpdateBlockRequest
 {
     public BlockContent? Content { get; set; }
     public string? Type { get; set; }
+
+    /// <summary>Testo semplice: il server lo converte in content.rich_text.</summary>
+    public string? Text { get; set; }
+
+    /// <summary>Stato espanso per i blocchi toggle.</summary>
+    public bool? Expanded { get; set; }
 }
 
 /// <summary>Payload di riordino blocchi (PUT /api/blocks/reorder).</summary>

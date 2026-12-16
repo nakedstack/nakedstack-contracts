@@ -26,6 +26,9 @@ public sealed class BlockDraft
 {
     public string Type { get; set; } = BlockTypes.Paragraph;
     public BlockContent Content { get; set; } = new();
+
+    /// <summary>Testo semplice del blocco, derivato da content.rich_text lato server.</summary>
+    public string Text { get; set; } = string.Empty;
 }
 
 /// <summary>Operazione sui blocchi proposta dall'AI.</summary>
