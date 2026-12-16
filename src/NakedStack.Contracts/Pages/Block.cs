@@ -135,6 +135,7 @@ public sealed class ReorderBlocksRequest
 public sealed class BlocksResponse
 {
     public List<Block> Blocks { get; set; } = new();
+    public bool IsEmpty { get; set; }
 }
 
 /// <summary>Inserimento in blocco di bozze (es. output AI) dopo un blocco o in fondo.</summary>
@@ -187,8 +188,8 @@ public sealed class DeletePageResponse
     public string NextPageId { get; set; } = string.Empty;
 
     public List<PageTreeNode> Tree { get; set; } = new();
+    public List<PageTreeNode> Favorites { get; set; } = new();
 }
-
 
 /// <summary>Risposta alla creazione di una pagina: pagina creata e primo blocco paragrafo.</summary>
 public sealed class CreatePageResponse
@@ -202,18 +203,21 @@ public sealed class CreateBlockResponse
 {
     public Block Block { get; set; } = new();
     public List<Block> Blocks { get; set; } = new();
+    public bool IsEmpty { get; set; }
 }
 
 /// <summary>Risposta all'eliminazione di un blocco: stato aggiornato della pagina.</summary>
 public sealed class DeleteBlockResponse
 {
     public List<Block> Blocks { get; set; } = new();
+    public bool IsEmpty { get; set; }
 }
 
 /// <summary>Risposta all'eliminazione definitiva di una pagina: albero aggiornato.</summary>
 public sealed class PermanentDeleteResponse
 {
     public List<PageTreeNode> Tree { get; set; } = new();
+    public List<PageTreeNode> Favorites { get; set; } = new();
 }
 
 /// <summary>Risposta all'aggiornamento di un blocco: blocco aggiornato e stato della pagina.</summary>
@@ -221,5 +225,6 @@ public sealed class UpdateBlockResponse
 {
     public Block Block { get; set; } = new();
     public List<Block> Blocks { get; set; } = new();
+    public bool IsEmpty { get; set; }
 }
 

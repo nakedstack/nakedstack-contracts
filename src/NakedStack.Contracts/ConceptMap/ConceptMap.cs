@@ -88,40 +88,94 @@ public sealed class SuccessResponse
     public bool Success { get; set; } = true;
 }
 
-/// <summary>Nodo della mappa con posizione calcolata dal layout server-side.</summary>
-public sealed class PositionedNode
+/// <summary>Dati di un nodo gia pronti per il componente di rendering.</summary>
+public sealed class FlowNodeData
 {
-    public string Id { get; set; } = string.Empty;
     public string Label { get; set; } = string.Empty;
     public string Group { get; set; } = "concetto";
-    public double X { get; set; }
-    public double Y { get; set; }
-    public double Width { get; set; }
-    public double Height { get; set; }
+    public string Description { get; set; } = string.Empty;
     public string Color { get; set; } = string.Empty;
+    public string TextColor { get; set; } = "#FFFFFF";
+    public string BorderColor { get; set; } = "#FFFFFF";
+
+    /// <summary>Id degli archi da evidenziare quando il nodo e selezionato o in hover (antenati inclusi).</summary>
+    public List<string> HighlightEdgeIds { get; set; } = new();
 }
 
-/// <summary>Arco della mappa con estremi e stile calcolati dal server.</summary>
-public sealed class PositionedEdge
+/// <summary>Nodo della mappa pronto per il rendering: posizione, tipo e dati calcolati dal server.</summary>
+public sealed class FlowNode
 {
     public string Id { get; set; } = string.Empty;
+    public string Type { get; set; } = "conceptNode";
+    public NodePosition Position { get; set; } = new();
+    public FlowNodeData Data { get; set; } = new();
+}
+
+/// <summary>Dati di un arco gia pronti per il rendering.</summary>
+public sealed class FlowEdgeData
+{
+    public string Relation { get; set; } = string.Empty;
+    public string EdgeColor { get; set; } = "#E2E6ED";
+}
+
+/// <summary>Arco della mappa pronto per il rendering.</summary>
+public sealed class FlowEdge
+{
+    public string Id { get; set; } = string.Empty;
+    public string Type { get; set; } = "conceptEdge";
     public string Source { get; set; } = string.Empty;
     public string Target { get; set; } = string.Empty;
-    public string Relation { get; set; } = string.Empty;
+    public FlowEdgeData Data { get; set; } = new();
+}
+
+/// <summary>Voce della legenda colori.</summary>
+public sealed class LegendEntry
+{
+    public string Group { get; set; } = string.Empty;
     public string Color { get; set; } = string.Empty;
 }
 
-/// <summary>Mappa pronta al rendering: nodi posizionati, archi e metadati di versione.</summary>
+/// <summary>Mappa pronta al rendering: nodi posizionati, archi, legenda e metadati di versione.</summary>
 public sealed class ConceptMapView
 {
     public string Topic { get; set; } = string.Empty;
-    public List<PositionedNode> Nodes { get; set; } = new();
-    public List<PositionedEdge> Edges { get; set; } = new();
+    public List<FlowNode> Nodes { get; set; } = new();
+    public List<FlowEdge> Edges { get; set; } = new();
+    public List<LegendEntry> Legend { get; set; } = new();
     public long? ConceptMapId { get; set; }
     public int Version { get; set; } = 1;
     public List<ConceptMapVersion> Versions { get; set; } = new();
     public bool Cached { get; set; }
     public string Layout { get; set; } = "radial";
+}
+
+/// <summary>Nodo collegato usato come contesto per la descrizione AI.</summary>
+public sealed class ParentNodeInfo
+{
+    public string Label { get; set; } = string.Empty;
+    public string Relation { get; set; } = string.Empty;
+}
+
+/// <summary>Payload di POST /api/node-description.</summary>
+public sealed class NodeDescriptionRequest
+{
+    public long ConceptMapId { get; set; }
+    public string NodeId { get; set; } = string.Empty;
+    public string NodeLabel { get; set; } = string.Empty;
+    public string NodeGroup { get; set; } = string.Empty;
+    public string Topic { get; set; } = string.Empty;
+    public string Language { get; set; } = "it";
+    public string DetailLevel { get; set; } = "base";
+    public List<ParentNodeInfo> ParentNodes { get; set; } = new();
+    public string? ChatContext { get; set; }
+    public bool Regenerate { get; set; }
+}
+
+/// <summary>Risposta di POST /api/node-description.</summary>
+public sealed class NodeDescriptionResponse
+{
+    public string Description { get; set; } = string.Empty;
+    public bool Cached { get; set; }
 }
 
 /// <summary>Payload di PUT /api/concept-map/positions: posizioni finali dopo il drag.</summary>

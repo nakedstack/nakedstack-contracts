@@ -20,6 +20,16 @@ public class Page
     public long CreatedAt { get; set; }
     public long UpdatedAt { get; set; }
     public long? DeletedAt { get; set; }
+
+    /// <summary>Data di eliminazione gia formattata per la UI (es. "16 dicembre 2026").</summary>
+    public string? DeletedAtLabel { get; set; }
+}
+
+/// <summary>Risposta di GET /api/pages: albero completo e preferiti gia separati.</summary>
+public sealed class PageTreeResponse
+{
+    public List<PageTreeNode> Tree { get; set; } = new();
+    public List<PageTreeNode> Favorites { get; set; } = new();
 }
 
 /// <summary>Nodo dell'albero delle pagine restituito da GET /api/pages.</summary>
@@ -33,6 +43,9 @@ public sealed class PageWithBlocks
 {
     public Page Page { get; set; } = new();
     public List<Block> Blocks { get; set; } = new();
+
+    /// <summary>True quando la pagina contiene solo un paragrafo vuoto (mostra i suggerimenti).</summary>
+    public bool IsEmpty { get; set; }
 }
 
 /// <summary>Payload di creazione pagina (POST /api/pages).</summary>
@@ -66,6 +79,7 @@ public sealed class UpdatePageResponse
 {
     public Page Page { get; set; } = new();
     public List<PageTreeNode> Tree { get; set; } = new();
+    public List<PageTreeNode> Favorites { get; set; } = new();
 }
 
 /// <summary>Risposta di POST /api/pages/{id}/favorite: pagina aggiornata e albero completo.</summary>
@@ -73,6 +87,7 @@ public sealed class ToggleFavoriteResponse
 {
     public Page Page { get; set; } = new();
     public List<PageTreeNode> Tree { get; set; } = new();
+    public List<PageTreeNode> Favorites { get; set; } = new();
 }
 
 /// <summary>Risposta di POST /api/pages/{id}/restore: pagina ripristinata e albero completo.</summary>
@@ -80,4 +95,5 @@ public sealed class RestorePageResponse
 {
     public Page Page { get; set; } = new();
     public List<PageTreeNode> Tree { get; set; } = new();
+    public List<PageTreeNode> Favorites { get; set; } = new();
 }
