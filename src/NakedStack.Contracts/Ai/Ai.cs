@@ -41,6 +41,9 @@ public static class AiBlockOpTypes
     public const string Append = "append";
     public const string ReplaceAll = "replace_all";
     public const string InsertAfter = "insert_after";
+
+    /// <summary>Sostituisce il contenuto di un blocco esistente (es. inserire una frase dentro un paragrafo).</summary>
+    public const string UpdateBlock = "update_block";
 }
 
 /// <summary>Blocco proposto dall'AI, senza id.</summary>
@@ -58,10 +61,37 @@ public sealed class AiBlockOp
 {
     public string Type { get; set; } = AiBlockOpTypes.Append;
     public List<BlockDraft> Blocks { get; set; } = new();
+
+    /// <summary>Per insert_after: id del blocco esistente dopo cui inserire i nuovi blocchi.</summary>
     public string? AfterId { get; set; }
+
+    /// <summary>Per update_block: id del blocco esistente il cui contenuto va sostituito.</summary>
+    public string? BlockId { get; set; }
 }
 
-/// <summary>Anteprima delle modifiche proposte dall'AI: i blocchi completi, pronti da mostrare come saranno nella pagina.</summary>
+/// <summary>Stato di un blocco nell'anteprima: invariato, aggiunto o modificato dall'AI.</summary>
+public static class AiPreviewChanges
+{
+    public const string Unchanged = "unchanged";
+    public const string Added = "added";
+    public const string Modified = "modified";
+}
+
+/// <summary>Blocco dell'anteprima: contenuto completo e stato rispetto alla pagina attuale.</summary>
+public sealed class AiPreviewBlock
+{
+    /// <summary>Id del blocco esistente, null per i blocchi nuovi.</summary>
+    public string? Id { get; set; }
+
+    public string Type { get; set; } = BlockTypes.Paragraph;
+    public BlockContent Content { get; set; } = new();
+    public string Text { get; set; } = string.Empty;
+
+    /// <summary>unchanged, added o modified.</summary>
+    public string Change { get; set; } = AiPreviewChanges.Unchanged;
+}
+
+/// <summary>Anteprima delle modifiche proposte dall'AI: la pagina completa come sara alla fine.</summary>
 public sealed class AiPreview
 {
     /// <summary>Azione che verra eseguita applicando l'anteprima: append, rewrite o generate.</summary>
@@ -70,13 +100,8 @@ public sealed class AiPreview
     /// <summary>Titolo della nuova pagina (solo per generate): la UI lo mostra come titolo della pagina.</summary>
     public string? Title { get; set; }
 
-    public string Label { get; set; } = string.Empty;
-
-    /// <summary>Dove verranno inseriti i blocchi (es. "In fondo alla pagina", "Nuova pagina sotto ...").</summary>
-    public string Placement { get; set; } = string.Empty;
-
-    /// <summary>Blocchi proposti, con contenuto completo: la UI li rende con gli stessi componenti della pagina.</summary>
-    public List<BlockDraft> Blocks { get; set; } = new();
+    /// <summary>Blocchi finali della pagina, con contenuto completo: la UI li rende con gli stessi componenti della pagina.</summary>
+    public List<AiPreviewBlock> Blocks { get; set; } = new();
 }
 
 /// <summary>Risposta di POST /api/pages/{id}/ai.</summary>
