@@ -32,6 +32,34 @@ public sealed class RagSearchResponse
     public List<RagChunk> Chunks { get; set; } = new();
 }
 
+/// <summary>Voce della memoria vettoriale mostrata nella pagina di gestione.</summary>
+public sealed class RagMemoryItem
+{
+    public long Id { get; set; }
+    public string SourceType { get; set; } = string.Empty;
+    public string SourceId { get; set; } = string.Empty;
+    public string? PageId { get; set; }
+    public string? PageTitle { get; set; }
+    public bool PageDeleted { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Content { get; set; } = string.Empty;
+    public string CreatedAt { get; set; } = string.Empty;
+    public string UpdatedAt { get; set; } = string.Empty;
+}
+
+/// <summary>Risposta di GET /api/rag/memory.</summary>
+public sealed class RagMemoryListResponse
+{
+    public List<RagMemoryItem> Items { get; set; } = new();
+    public long Total { get; set; }
+}
+
+/// <summary>Risposta di POST /api/rag/memory/cleanup.</summary>
+public sealed class RagCleanupResponse
+{
+    public int Deleted { get; set; }
+}
+
 /// <summary>Statistiche della memoria vettoriale.</summary>
 public sealed class RagStatsResponse
 {

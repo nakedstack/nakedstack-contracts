@@ -2,11 +2,21 @@ using System.Text.Json.Serialization;
 
 namespace NakedStack.Contracts.Pages;
 
+/// <summary>Tipo di nodo dell'albero: pagina di contenuto o cartella contenitore.</summary>
+public static class PageKinds
+{
+    public const string Page = "page";
+    public const string Folder = "folder";
+}
+
 /// <summary>Pagina dell'editor a blocchi.</summary>
 public class Page
 {
     public string Id { get; set; } = string.Empty;
     public string Title { get; set; } = "Nuova pagina";
+
+    /// <summary>page oppure folder.</summary>
+    public string Kind { get; set; } = PageKinds.Page;
 
     [JsonPropertyName("parent_id")]
     public string? ParentId { get; set; }
@@ -60,6 +70,9 @@ public sealed class CreatePageRequest
     public string? ParentId { get; set; }
 
     public string? Icon { get; set; }
+
+    /// <summary>page (default) oppure folder.</summary>
+    public string? Kind { get; set; }
 }
 
 /// <summary>Payload di aggiornamento parziale pagina (PUT /api/pages/{id}).</summary>

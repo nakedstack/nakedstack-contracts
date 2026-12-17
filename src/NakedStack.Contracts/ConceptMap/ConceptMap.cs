@@ -61,6 +61,9 @@ public sealed class ConceptMapSummary
     public long ConceptMapId { get; set; }
     public int Version { get; set; }
 
+    /// <summary>Pagina o cartella che contiene il grafico; null se il grafico e in radice.</summary>
+    public string? ParentPageId { get; set; }
+
     [JsonPropertyName("is_favorite")]
     public bool IsFavorite { get; set; }
 

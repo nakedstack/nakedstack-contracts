@@ -4,7 +4,8 @@ Libreria .NET dei tipi condivisi tra backend (`nakedstack-api`) e client di nake
 
 ## Contenuto
 
-- `Pages/` — `Page`, `PageTreeNode`, `PageWithBlocks`, `Block`, `BlockContent`, `RichTextSpan`, `BlockTypes` e i payload di richiesta.
+- `Pages/` — `Page`, `PageKinds`, `PageTreeNode`, `PageWithBlocks`, `Block`, `BlockContent`, `RichTextSpan`, `BlockTypes` e i payload di richiesta.
+- `Agents/` — `AgentInfo`, `SkillInfo`, `AgentsResponse`, `AskRequest`, `AskResponse`, `SkillOutcome`.
 - `Ai/` — `AiActions`, `AiBlockOp`, `BlockDraft`, `AiPageResponse`, `PageAiRequest`.
 - `Chat/` — `ChatEntry`, `ChatRequest`, `ChatResponse`, `PageChatRequest`, `PageChatResponse`.
 - `ConceptMap/` — `RawGraphNode`, `RawGraphEdge`, `ConceptMapPayload`, `ConceptMapResponse`, `ConceptMapVersion`.

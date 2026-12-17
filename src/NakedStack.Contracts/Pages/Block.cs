@@ -19,11 +19,12 @@ public static class BlockTypes
     public const string Subpage = "subpage";
     public const string Callout = "callout";
     public const string Image = "image";
+    public const string Table = "table";
 
     public static readonly IReadOnlySet<string> All = new HashSet<string>
     {
         Paragraph, Heading1, Heading2, Heading3, BulletedListItem, NumberedListItem,
-        Toggle, Code, Divider, Quote, Subpage, Callout, Image,
+        Toggle, Code, Divider, Quote, Subpage, Callout, Image, Table,
     };
 }
 
@@ -60,6 +61,9 @@ public sealed class BlockContent
     public string? PageId { get; set; }
 
     public bool? Expanded { get; set; }
+
+    /// <summary>Righe della tabella (la prima riga e l'intestazione) per i blocchi di tipo table.</summary>
+    public List<List<string>>? Table { get; set; }
 }
 
 /// <summary>Blocco di una pagina.</summary>
@@ -230,4 +234,3 @@ public sealed class UpdateBlockResponse
     public List<Block> Blocks { get; set; } = new();
     public bool IsEmpty { get; set; }
 }
-
