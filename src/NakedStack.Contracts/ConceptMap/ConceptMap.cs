@@ -61,8 +61,27 @@ public sealed class ConceptMapSummary
     public long ConceptMapId { get; set; }
     public int Version { get; set; }
 
+    [JsonPropertyName("is_favorite")]
+    public bool IsFavorite { get; set; }
+
     [JsonPropertyName("created_at")]
     public string CreatedAt { get; set; } = string.Empty;
+
+    [JsonPropertyName("deleted_at")]
+    public string? DeletedAt { get; set; }
+}
+
+/// <summary>Payload di PUT /api/concept-map/{id}/topic.</summary>
+public sealed class UpdateConceptMapTopicRequest
+{
+    public string Topic { get; set; } = string.Empty;
+}
+
+/// <summary>Risposta di POST /api/concept-map/{id}/favorite.</summary>
+public sealed class ConceptMapFavoriteResponse
+{
+    [JsonPropertyName("is_favorite")]
+    public bool IsFavorite { get; set; }
 }
 
 /// <summary>Risposta di GET /api/concept-map/list.</summary>
