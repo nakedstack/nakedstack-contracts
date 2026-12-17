@@ -12,8 +12,27 @@ public static class AiActions
     public const string Rewrite = "rewrite";
     public const string RewriteSelection = "rewrite_selection";
 
-    /// <summary>JEV decide l'azione piu adatta (chat, generate, append, rewrite) in base alla richiesta.</summary>
+    /// <summary>JEV decide l'azione piu adatta (chat, generate, append, rewrite) e la collocazione del contenuto.</summary>
     public const string Auto = "auto";
+}
+
+/// <summary>Decisione presa da JEV sull'operazione AI da eseguire.</summary>
+public sealed class AiDecision
+{
+    /// <summary>Azione scelta: chat, append, rewrite o generate.</summary>
+    public string Action { get; set; } = AiActions.Chat;
+
+    /// <summary>Titolo della nuova pagina da creare (solo per generate con nuova pagina).</summary>
+    public string? NewPageTitle { get; set; }
+
+    /// <summary>Pagina genitore della nuova pagina (null = radice).</summary>
+    public string? ParentPageId { get; set; }
+
+    /// <summary>Titolo della pagina genitore, per la UI.</summary>
+    public string? ParentPageTitle { get; set; }
+
+    /// <summary>Spiegazione breve della scelta.</summary>
+    public string? Reason { get; set; }
 }
 
 /// <summary>Tipo di operazione sui blocchi richiesta dall'AI.</summary>
@@ -42,18 +61,22 @@ public sealed class AiBlockOp
     public string? AfterId { get; set; }
 }
 
-/// <summary>Voce dell'anteprima delle modifiche proposte dall'AI.</summary>
-public sealed class AiPreviewItem
-{
-    public string Type { get; set; } = string.Empty;
-    public string Text { get; set; } = string.Empty;
-}
-
-/// <summary>Anteprima pronta alla UI delle operazioni proposte dall'AI.</summary>
+/// <summary>Anteprima delle modifiche proposte dall'AI: i blocchi completi, pronti da mostrare come saranno nella pagina.</summary>
 public sealed class AiPreview
 {
+    /// <summary>Azione che verra eseguita applicando l'anteprima: append, rewrite o generate.</summary>
+    public string Action { get; set; } = AiActions.Append;
+
+    /// <summary>Titolo della nuova pagina (solo per generate): la UI lo mostra come titolo della pagina.</summary>
+    public string? Title { get; set; }
+
     public string Label { get; set; } = string.Empty;
-    public List<AiPreviewItem> Items { get; set; } = new();
+
+    /// <summary>Dove verranno inseriti i blocchi (es. "In fondo alla pagina", "Nuova pagina sotto ...").</summary>
+    public string Placement { get; set; } = string.Empty;
+
+    /// <summary>Blocchi proposti, con contenuto completo: la UI li rende con gli stessi componenti della pagina.</summary>
+    public List<BlockDraft> Blocks { get; set; } = new();
 }
 
 /// <summary>Risposta di POST /api/pages/{id}/ai.</summary>
@@ -69,15 +92,37 @@ public sealed class AiPageResponse
 
     /// <summary>Azione effettivamente eseguita (valorizzata quando la richiesta usa action "auto").</summary>
     public string? DecidedAction { get; set; }
+
+    /// <summary>Decisione completa presa da JEV (azione, nuova pagina, genitore).</summary>
+    public AiDecision? Decision { get; set; }
+
+    /// <summary>Titolo proposto dal modello per una nuova pagina.</summary>
+    public string? PageTitle { get; set; }
 }
 
 /// <summary>Payload di POST /api/pages/{id}/ai.</summary>
 public sealed class PageAiRequest
 {
     public string Message { get; set; } = string.Empty;
-    public string Action { get; set; } = AiActions.Chat;
+    public string Action { get; set; } = AiActions.Auto;
     public List<ChatEntry> History { get; set; } = new();
     public string Language { get; set; } = "it";
     public string DetailLevel { get; set; } = "base";
+}
+
+/// <summary>Risposta di POST /api/pages/{id}/ai/apply: stato aggiornato e pagina eventualmente creata.</summary>
+public sealed class ApplyAiResponse
+{
+    public List<Block> Blocks { get; set; } = new();
+    public bool IsEmpty { get; set; }
+
+    /// <summary>Pagina su cui sono stati applicati i blocchi (la nuova pagina se creata).</summary>
+    public string PageId { get; set; } = string.Empty;
+
+    /// <summary>True se l'applicazione ha creato una nuova pagina.</summary>
+    public bool PageCreated { get; set; }
+
+    public List<PageTreeNode>? Tree { get; set; }
+    public List<PageTreeNode>? Favorites { get; set; }
 }
 

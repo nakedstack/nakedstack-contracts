@@ -158,6 +158,9 @@ public sealed class ApplyAiOpsRequest
 {
     [JsonPropertyName("block_ops")]
     public List<AiBlockOp> BlockOps { get; set; } = new();
+
+    /// <summary>Decisione di JEV: se prevede una nuova pagina, l'apply la crea e vi inserisce i blocchi.</summary>
+    public AiDecision? Decision { get; set; }
 }
 
 /// <summary>Richiesta di rielaborazione inline del testo selezionato.</summary>
