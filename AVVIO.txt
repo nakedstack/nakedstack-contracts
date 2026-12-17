@@ -1,0 +1,17 @@
+nakedstack-contracts - Come avviare la libreria contratti
+
+nakedstack-contracts e una libreria .NET di tipi condivisi: non ha un processo da avviare.
+
+Prerequisiti
+- .NET 10 SDK
+
+Build
+Dalla cartella nakedstack-contracts:
+  dotnet build NakedStack.Contracts.sln
+
+Uso in un altro progetto
+  dotnet add <progetto> reference ..\nakedstack-contracts\src\NakedStack.Contracts\NakedStack.Contracts.csproj
+
+Note
+- Target: net10.0.
+- Nessuna dipendenza esterna.

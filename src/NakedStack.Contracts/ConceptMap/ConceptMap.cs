@@ -53,6 +53,24 @@ public sealed class ConceptMapVersionsResponse
     public List<ConceptMapVersion> Versions { get; set; } = new();
 }
 
+/// <summary>Voce dell'elenco delle mappe concettuali disponibili.</summary>
+public sealed class ConceptMapSummary
+{
+    public string TopicId { get; set; } = string.Empty;
+    public string Topic { get; set; } = string.Empty;
+    public long ConceptMapId { get; set; }
+    public int Version { get; set; }
+
+    [JsonPropertyName("created_at")]
+    public string CreatedAt { get; set; } = string.Empty;
+}
+
+/// <summary>Risposta di GET /api/concept-map/list.</summary>
+public sealed class ConceptMapListResponse
+{
+    public List<ConceptMapSummary> Items { get; set; } = new();
+}
+
 /// <summary>Risposta completa di GET/POST /api/concept-map.</summary>
 public sealed class ConceptMapResponse
 {

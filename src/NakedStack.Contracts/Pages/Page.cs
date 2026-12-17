@@ -6,7 +6,7 @@ namespace NakedStack.Contracts.Pages;
 public class Page
 {
     public string Id { get; set; } = string.Empty;
-    public string Title { get; set; } = "Untitled";
+    public string Title { get; set; } = "Nuova pagina";
 
     [JsonPropertyName("parent_id")]
     public string? ParentId { get; set; }
