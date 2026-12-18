@@ -108,6 +108,10 @@ public sealed class SkillOutcome
     /// <summary>Albero e preferiti aggiornati, presenti quando la skill modifica le pagine.</summary>
     public List<PageTreeNode>? Tree { get; set; }
     public List<PageTreeNode>? Favorites { get; set; }
+
+    /// <summary>Blocchi aggiornati della pagina, presenti per create_page e update_page.</summary>
+    public List<Block> Blocks { get; set; } = new();
+    public bool IsEmpty { get; set; }
 }
 
 /// <summary>Risposta di POST /api/ai/ask.</summary>

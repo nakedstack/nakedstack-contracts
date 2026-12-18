@@ -1,3 +1,5 @@
+using NakedStack.Contracts.Rendering;
+
 namespace NakedStack.Contracts.Rag;
 
 /// <summary>Passaggio di conoscenza recuperato dalla memoria vettoriale.</summary>
@@ -43,6 +45,10 @@ public sealed class RagMemoryItem
     public bool PageDeleted { get; set; }
     public string Title { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
+
+    /// <summary>Contenuto interpretato in nodi di rendering per la visualizzazione formattata.</summary>
+    public List<RenderNode> ContentBlocks { get; set; } = new();
+
     public string CreatedAt { get; set; } = string.Empty;
     public string UpdatedAt { get; set; } = string.Empty;
 }

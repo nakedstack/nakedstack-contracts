@@ -16,11 +16,29 @@ public static class AiActions
     public const string Auto = "auto";
 }
 
+/// <summary>Azioni di integrazione del nuovo contenuto rispetto a una pagina genitore.</summary>
+public static class IntegrationActions
+{
+    public const string ExpandExisting = "expand_existing";
+    public const string AppendParent = "append_parent";
+    public const string ChildPage = "child_page";
+    public const string SeparatePage = "separate_page";
+    public const string AnswerOnly = "answer_only";
+
+    public static readonly IReadOnlySet<string> All = new HashSet<string>
+    {
+        ExpandExisting, AppendParent, ChildPage, SeparatePage, AnswerOnly,
+    };
+}
+
 /// <summary>Decisione presa da JEV sull'operazione AI da eseguire.</summary>
 public sealed class AiDecision
 {
     /// <summary>Azione scelta: chat, append, rewrite o generate.</summary>
     public string Action { get; set; } = AiActions.Chat;
+
+    /// <summary>Azione di integrazione scelta da JEV: expand_existing, append_parent, child_page, separate_page, answer_only.</summary>
+    public string? IntegrationAction { get; set; }
 
     /// <summary>Titolo della nuova pagina da creare (solo per generate con nuova pagina).</summary>
     public string? NewPageTitle { get; set; }
@@ -75,6 +93,7 @@ public static class AiPreviewChanges
     public const string Unchanged = "unchanged";
     public const string Added = "added";
     public const string Modified = "modified";
+    public const string Removed = "removed";
 }
 
 /// <summary>Blocco dell'anteprima: contenuto completo e stato rispetto alla pagina attuale.</summary>
@@ -87,8 +106,14 @@ public sealed class AiPreviewBlock
     public BlockContent Content { get; set; } = new();
     public string Text { get; set; } = string.Empty;
 
-    /// <summary>unchanged, added o modified.</summary>
+    /// <summary>unchanged, added, modified o removed.</summary>
     public string Change { get; set; } = AiPreviewChanges.Unchanged;
+
+    /// <summary>Contenuto precedente del blocco, presente solo per i blocchi modificati.</summary>
+    public BlockContent? OldContent { get; set; }
+
+    /// <summary>Testo precedente del blocco, presente solo per i blocchi modificati.</summary>
+    public string? OldText { get; set; }
 }
 
 /// <summary>Anteprima delle modifiche proposte dall'AI: la pagina completa come sara alla fine.</summary>
@@ -102,6 +127,47 @@ public sealed class AiPreview
 
     /// <summary>Blocchi finali della pagina, con contenuto completo: la UI li rende con gli stessi componenti della pagina.</summary>
     public List<AiPreviewBlock> Blocks { get; set; } = new();
+}
+
+/// <summary>Tipi di evento dello streaming strutturato dei blocchi generati dall'AI.</summary>
+public static class BlockStreamKinds
+{
+    public const string Start = "start";
+    public const string Reply = "reply";
+    public const string PageTitle = "page_title";
+    public const string PageTitleEnd = "page_title_end";
+    public const string PageCreated = "page_created";
+    public const string Inline = "inline";
+    public const string OpInfo = "op_info";
+    public const string BlockStart = "block_start";
+    public const string BlockDelta = "block_delta";
+    public const string TableDelta = "table_delta";
+    public const string BlockEnd = "block_end";
+}
+
+/// <summary>Evento di streaming del contenuto strutturato generato dall'AI (blocchi di pagina).</summary>
+public sealed class BlockStreamEvent
+{
+    public string Kind { get; set; } = string.Empty;
+    public string? Delta { get; set; }
+
+    /// <summary>Titolo della pagina creata, solo per l'evento page_created.</summary>
+    public string? Title { get; set; }
+
+    /// <summary>Pagina a cui si riferisce lo streaming, quando nota.</summary>
+    public string? PageId { get; set; }
+
+    /// <summary>Azione AI in corso (append, rewrite, generate), solo per l'evento start.</summary>
+    public string? Action { get; set; }
+
+    public int OpIndex { get; set; }
+    public int BlockIndex { get; set; }
+    public string? OpType { get; set; }
+    public string? AfterId { get; set; }
+    public string? BlockId { get; set; }
+    public string? BlockType { get; set; }
+    public int Row { get; set; }
+    public int Col { get; set; }
 }
 
 /// <summary>Risposta di POST /api/pages/{id}/ai.</summary>
@@ -150,4 +216,3 @@ public sealed class ApplyAiResponse
     public List<PageTreeNode>? Tree { get; set; }
     public List<PageTreeNode>? Favorites { get; set; }
 }
-
